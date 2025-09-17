@@ -1,0 +1,209 @@
+{
+	"info": {
+		"_postman_id": "3170ae3f-1e5e-415c-a558-57eb78b91700",
+		"name": "Demo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "POST /loja/address",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"store_adress\": \"Street d'o brazile\",\r\n    \"store_phone\": 911\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:8080/loja/",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8080",
+					"path": [
+						"loja",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT /produtos/product_id",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"type\" : \"Produto tipo 10\",\r\n    \"prod_name\" : \"Teste Covid\",\r\n    \"price\" : 100\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:8080/produto/10",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8080",
+					"path": [
+						"produto",
+						"10"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /produto/product_name",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:8080/produto/Teste Covid",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8080",
+					"path": [
+						"produto",
+						"Teste Covid"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /produto/product_id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "127.0.0.1:8080/produto/11",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8080",
+					"path": [
+						"produto",
+						"11"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST /cliente",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nome\":\"Cristiano Reinaldo\",\r\n    \"adress\": \"Amadora\",\r\n    \"cliente_nif\": 123456789,\r\n    \"phone_num\": 351444777333\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:8080/cliente/",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8080",
+					"path": [
+						"cliente",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST /purchase/",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"compra_id\": 231321321321,\r\n    \"purchase_date\": \"2022-09-01 00:11:11\",\r\n    \"empregado_caixa_funcionarios_nif\": 222454330,\r\n    \"loja_store_adress\": \"Avenida Raul Castro 4, Lote 14, 0794-644, Porto, Lisboa, Portugal\",\r\n    \"purchase_value\": \"999\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "127.0.0.1:8080/purchase/",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8080",
+					"path": [
+						"purchase",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET /purchase/purchase_date",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/purchase/2021-08-01 00:00:00",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"purchase",
+						"2021-08-01 00:00:00"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

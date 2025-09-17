@@ -1,0 +1,95 @@
+CREATE TABLE loja (
+	store_adress VARCHAR(512),
+	store_phone	 VARCHAR(512),
+	PRIMARY KEY(store_adress)
+);
+
+CREATE TABLE funcionarios (
+	nome		 VARCHAR(512),
+	phone		 VARCHAR(512),
+	nif		 VARCHAR(512),
+	address		 VARCHAR(512),
+	loja_store_adress VARCHAR(512) NOT NULL,
+	PRIMARY KEY(nome)
+);
+
+CREATE TABLE empregado_caixa (
+	funcionarios_nome VARCHAR(512),
+	PRIMARY KEY(funcionarios_nome)
+);
+
+CREATE TABLE repositor (
+	funcionarios_nome VARCHAR(512),
+	PRIMARY KEY(funcionarios_nome)
+);
+
+CREATE TABLE chefe (
+	funcionarios_nome VARCHAR(512),
+	PRIMARY KEY(funcionarios_nome)
+);
+
+CREATE TABLE cliente (
+	nome	 VARCHAR(512),
+	phone_num	 INTEGER,
+	adress	 VARCHAR(512),
+	cliente_nif VARCHAR(512),
+	PRIMARY KEY(cliente_nif)
+);
+
+CREATE TABLE purchase (
+	compra_id			 CHAR(255),
+	purchase_value			 VARCHAR(512),
+	purchase_date			 TIMESTAMP,
+	empregado_caixa_funcionarios_nome VARCHAR(512) NOT NULL,
+	loja_store_adress		 VARCHAR(512) NOT NULL,
+	PRIMARY KEY(compra_id)
+);
+
+CREATE TABLE produto (
+	product_id CHAR(255),
+	type	 VARCHAR(512),
+	prod_name	 VARCHAR(512),
+	price	 FLOAT(8),
+	PRIMARY KEY(product_id)
+);
+
+CREATE TABLE stock (
+	quant		 INTEGER,
+	produto_product_id CHAR(255),
+	loja_store_adress	 VARCHAR(512),
+	PRIMARY KEY(produto_product_id,loja_store_adress)
+);
+
+CREATE TABLE quant_prod (
+	quantidade	 VARCHAR(512),
+	produto_product_id CHAR(255),
+	purchase_compra_id CHAR(255),
+	PRIMARY KEY(produto_product_id,purchase_compra_id)
+);
+
+CREATE TABLE historico (
+	data		 BIGINT,
+	price		 FLOAT(8),
+	produto_product_id CHAR(255),
+	PRIMARY KEY(data,produto_product_id)
+);
+
+CREATE TABLE purchase_cliente (
+	purchase_compra_id CHAR(255),
+	cliente_nZ	 VARCHAR(512) NOT NULL,
+	PRIMARY KEY(purchase_compra_id)
+);
+
+ALTER TABLE funcionarios ADD CONSTRAINT funcionarios_fk1 FOREIGN KEY (loja_store_adress) REFERENCES loja(store_adress);
+ALTER TABLE empregado_caixa ADD CONSTRAINT empregado_caixa_fk1 FOREIGN KEY (funcionarios_nome) REFERENCES funcionarios(nome);
+ALTER TABLE repositor ADD CONSTRAINT repositor_fk1 FOREIGN KEY (funcionarios_nome) REFERENCES funcionarios(nome);
+ALTER TABLE chefe ADD CONSTRAINT chefe_fk1 FOREIGN KEY (funcionarios_nome) REFERENCES funcionarios(nome);
+ALTER TABLE purchase ADD CONSTRAINT purchase_fk1 FOREIGN KEY (empregado_caixa_funcionarios_nome) REFERENCES empregado_caixa(funcionarios_nome);
+ALTER TABLE purchase ADD CONSTRAINT purchase_fk2 FOREIGN KEY (loja_store_adress) REFERENCES loja(store_adress);
+ALTER TABLE stock ADD CONSTRAINT stock_fk1 FOREIGN KEY (produto_product_id) REFERENCES produto(product_id);
+ALTER TABLE stock ADD CONSTRAINT stock_fk2 FOREIGN KEY (loja_store_adress) REFERENCES loja(store_adress);
+ALTER TABLE quant_prod ADD CONSTRAINT quant_prod_fk1 FOREIGN KEY (produto_product_id) REFERENCES produto(product_id);
+ALTER TABLE quant_prod ADD CONSTRAINT quant_prod_fk2 FOREIGN KEY (purchase_compra_id) REFERENCES purchase(compra_id);
+ALTER TABLE historico ADD CONSTRAINT historico_fk1 FOREIGN KEY (produto_product_id) REFERENCES produto(product_id);
+ALTER TABLE purchase_cliente ADD CONSTRAINT purchase_cliente_fk1 FOREIGN KEY (purchase_compra_id) REFERENCES purchase(compra_id);
+ALTER TABLE purchase_cliente ADD CONSTRAINT purchase_cliente_fk2 FOREIGN KEY (cliente_nif) REFERENCES cliente(cliente_nif);
